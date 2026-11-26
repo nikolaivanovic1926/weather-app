@@ -1,0 +1,43 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #1d3557; color: #fff; font-family: Arial, Helvetica, sans-serif; }
+.sky { min-height: 100vh; position: relative; overflow: hidden; }
+.clear { background: linear-gradient(180deg, #2f8fe8 0%, #7cc8ff 60%, #d9f1ff 100%); }
+.cloudy { background: linear-gradient(180deg, #5d7fa3 0%, #9fb4c9 60%, #cfd9e3 100%); }
+.rain { background: linear-gradient(180deg, #34445a 0%, #5b6f84 60%, #8393a3 100%); }
+.storm { background: linear-gradient(180deg, #1b202c 0%, #3a3f55 60%, #5a5f74 100%); }
+.snow { background: linear-gradient(180deg, #7f98b0 0%, #c1d0dc 60%, #eef3f8 100%); }
+.fog { background: linear-gradient(180deg, #7b868f 0%, #b0b7bd 60%, #d6dade 100%); }
+.night { background: linear-gradient(180deg, #080c26 0%, #1b2459 60%, #2f3a7a 100%); }
+.clear::after { content: ""; position: fixed; top: -120px; right: -120px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 244, 180, 0.9), rgba(255, 244, 180, 0) 70%); pointer-events: none; }
+.night::after { content: ""; position: fixed; inset: 0; opacity: 0.7; pointer-events: none; background-image: radial-gradient(2px 2px at 20px 30px, #fff, transparent), radial-gradient(1.5px 1.5px at 120px 80px, #fff, transparent), radial-gradient(2px 2px at 200px 140px, #fff, transparent), radial-gradient(1.5px 1.5px at 60px 180px, #fff, transparent); background-size: 240px 220px; }
+.cloudy::before, .rain::before, .storm::before, .snow::before { content: ""; position: fixed; inset: 0; pointer-events: none; background-image: radial-gradient(ellipse 220px 60px at 20% 25%, rgba(255, 255, 255, 0.3), transparent), radial-gradient(ellipse 280px 70px at 70% 15%, rgba(255, 255, 255, 0.25), transparent), radial-gradient(ellipse 240px 60px at 50% 55%, rgba(255, 255, 255, 0.18), transparent); animation: drift 40s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: translateX(-50px); } to { transform: translateX(50px); } }
+.app { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; padding: 40px 20px; text-align: center; }
+.top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+h1 { font-size: 28px; }
+.lang { display: flex; gap: 6px; }
+.lang button { padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.5); background: rgba(0, 0, 0, 0.2); color: #fff; font-weight: 700; cursor: pointer; }
+.lang button.on { background: #fff; color: #1d3557; }
+.form { display: flex; gap: 10px; margin-bottom: 24px; }
+.form input { flex: 1; padding: 12px 16px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.4); background: rgba(0, 0, 0, 0.3); color: #fff; font-size: 16px; }
+.form input::placeholder { color: rgba(255, 255, 255, 0.7); }
+.form button { padding: 12px 20px; border: 0; border-radius: 10px; background: #fff; color: #1d3557; font-weight: 700; font-size: 15px; cursor: pointer; }
+.error { background: rgba(120, 0, 0, 0.5); padding: 10px; border-radius: 10px; margin-bottom: 16px; }
+.msg { margin-bottom: 16px; }
+.current { background: rgba(0, 0, 0, 0.28); backdrop-filter: blur(6px); border-radius: 18px; padding: 28px 20px; margin-bottom: 20px; }
+.current h2 { font-size: 22px; margin-bottom: 10px; }
+.big { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.icon { font-size: 48px; }
+.temp { font-size: 64px; font-weight: 700; }
+.desc { margin: 6px 0 18px; font-size: 18px; }
+.facts { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px; font-size: 14px; }
+.days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.day { background: rgba(0, 0, 0, 0.28); backdrop-filter: blur(6px); border-radius: 14px; padding: 14px 6px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 14px; }
+.day .icon { font-size: 28px; }
+.low { opacity: 0.75; }
+.footer { margin-top: 32px; font-size: 12px; }
+.footer a { color: #fff; }
+@media (max-width: 520px) {
+  .days { grid-template-columns: repeat(3, 1fr); }
+  .temp { font-size: 52px; }
+}
