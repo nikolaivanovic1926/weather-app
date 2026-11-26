@@ -1,16 +1,33 @@
-# React + Vite
+# Weather App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple weather web app built with React. Search for any city to see the current weather and a 5-day forecast. The background changes with the weather and time of day, and the language can be switched between English and Serbian.
 
-Currently, two official plugins are available:
+**Live demo:** YOUR_LINK
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- City search with automatic coordinates lookup
+- Current temperature, feels like, humidity and wind
+- 5-day forecast with high and low temperatures
+- Sky background that changes with the weather and day or night
+- English and Serbian language switch
+- Responsive layout
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the ESLint configuration
+- React with Vite
+- Open-Meteo API (no API key needed)
+- Plain CSS
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Run locally
+
+```
+git clone https://github.com/nikolaivanovic1926/weather-app.git
+cd weather-app
+npm install
+npm run dev
+```
+
+## Credits
+
+Weather data by [Open-Meteo.com](https://open-meteo.com/).
